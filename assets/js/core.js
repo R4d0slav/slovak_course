@@ -152,6 +152,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
+/* sticky pills sit exactly under the topbar, whatever its height on this device */
+function fitBars() { const t = document.querySelector('.topbar'); if (t) document.documentElement.style.setProperty('--tbh', t.offsetHeight + 'px'); }
+window.addEventListener('resize', fitBars);
+window.addEventListener('load', fitBars);
+if (document.fonts) document.fonts.ready.then(fitBars);
+
 /* ---------- common topbar ---------- */
 function topbar(title, extra = '') {
   return `<header class="topbar">

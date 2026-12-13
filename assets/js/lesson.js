@@ -80,7 +80,7 @@ function render() {
     ${next ? `<a class="btn primary" href="lesson.html?id=${next.id}">${esc(next.title)} →</a>` : '<span></span>'}
   </div>`);
   if (location.hash) setTimeout(() => { const el = $(location.hash); if (el) el.scrollIntoView(); }, 50);
-  spyPills(); updateProgress();
+  spyPills(); updateProgress(); fitBars();
 }
 
 function subFor(k) {
@@ -88,10 +88,15 @@ function subFor(k) {
   return n[k] || '';
 }
 
+/* scroll only the sticky pill bar sideways — scrollIntoView() here would also move the page and fight the user's scrolling */
+function centerPill(a) {
+  const bar = a.parentElement;
+  bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+}
 function spyPills() {
   const links = $$('#pills a');
   const obs = new IntersectionObserver(es => {
-    es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); const on = links.find(a => a.classList.contains('on')); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); } });
+    es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); const on = links.find(a => a.classList.contains('on')); if (on) centerPill(on); } });
   }, { rootMargin: '-40% 0px -55% 0px' });
   $$('.section').forEach(s => obs.observe(s));
 }
