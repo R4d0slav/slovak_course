@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slovenčina C1 — štátna skúška</title>
+<meta name="description" content="Interaktívny kurz slovenčiny C1 a slovenskej literatúry na štátnu skúšku (stredoeurópske štúdiá).">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#08306b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Slovenčina C1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="home" href="index.html">🇸🇰 Slovenčina C1</a><div class="ttl"></div>
+  <a class="tb-btn" href="games.html">🎮 Hry</a><a class="tb-btn" href="exam.html">🎓 Test</a>
+  <button class="tb-btn" onclick="Theme.toggle()" title="Svetlý / tmavý režim">◐</button>
+</header>
+
+<section class="hero"><div class="hero-inner">
+  <span class="hero-flag">🇸🇰</span>
+  <h1>Slovenčina <span>C1</span> &amp; literatúra</h1>
+  <p class="tag">Príprava na štátnu skúšku · stredoeurópske štúdiá · <strong>jazyk A – slovenčina</strong> · tézy 2025/2026</p>
+  <div class="hero-pills"><span>12 konverzačných tém</span><span>10 gramatických okruhov</span><span>12 literárnych období</span><span>neurónové audio</span><span>hry · testy · kartičky</span><span>funguje offline</span></div>
+</div></section>
+
+<main class="main">
+  <div class="stat-row" id="stats"></div>
+
+  <div id="continue"></div>
+
+  <div class="section-label">Nástroje</div>
+  <h2 class="section-title">Precvičuj</h2>
+  <div class="tools-grid">
+    <a class="tool" href="games.html"><div class="ti">🎮</div><b>Herňa</b><span>Pexeso, bleskový kvíz, i/y, čiarky, frazémy, kto napísal, časová os…</span></a>
+    <a class="tool" href="exam.html"><div class="ti">🎓</div><b>Skúšobná štátnica</b><span>Gramatický test, čítanie, počúvanie, písanie a losovanie ústnych otázok s časomierou.</span></a>
+    <div class="tool" id="oralBtn"><div class="ti">🎲</div><b>Náhodná ústna otázka</b><span>Vylosuj si otázku z témy alebo literatúry a odpovedz nahlas.</span></div>
+    <div class="tool" id="offlineBtn"><div class="ti">📥</div><b>Uložiť offline</b><span>Stiahne celý kurz vrátane zvuku do zariadenia (funguje bez internetu).</span></div>
+  </div>
+  <div id="oralArea" class="hidden" style="margin:-1.5rem 0 3rem"></div>
+
+  <div class="section-label">Hľadanie</div>
+  <h2 class="section-title">Slovník a vyhľadávanie</h2>
+  <div class="section"><div class="section-body">
+    <input type="search" id="search" placeholder="Hľadaj slovo, frázu, autora alebo dielo (napr. „vyhorenie“, „Marína“, „Hviezdoslav“)…" style="width:100%">
+    <div class="search-res" id="searchRes"></div>
+  </div></div>
+
+  <div id="tracks"></div>
+
+  <div class="section-label">Ako sa učiť</div>
+  <h2 class="section-title">Tipy</h2>
+  <div class="tools-grid">
+    <div class="tool"><div class="ti">📅</div><b>Denný plán</b><span>1 téma + 1 gramatika + 1 literárne obdobie denne. Za 12 dní prejdeš všetko.</span></div>
+    <div class="tool"><div class="ti">🗣️</div><b>Hovor nahlas</b><span>V sekcii „Ústna skúška“ sa nahrávaj, až potom si otvor vzorovú odpoveď.</span></div>
+    <div class="tool"><div class="ti">⏱️</div><b>Píš na čas</b><span>Esej 230–260 slov za 35 minút. Počítadlo slov ti ukáže, či si v limite.</span></div>
+    <div class="tool"><div class="ti">🔁</div><b>Opakuj kartičky</b><span>Označuj slová ★. Kartičky „len neznáme“ ti ukážu to, čo ešte nevieš.</span></div>
+  </div>
+
+  <div class="section"><div class="section-body btn-row">
+    <b>Pokrok:</b>
+    <button class="btn small" id="expBtn">⬇ Exportovať</button>
+    <label class="btn small">⬆ Importovať<input type="file" id="impFile" accept=".json" hidden></label>
+    <button class="btn small" id="resetBtn">🗑 Vymazať pokrok</button>
+    <span class="muted" style="font-size:.85rem">Pokrok sa ukladá iba v tomto prehliadači.</span>
+  </div></div>
+</main>
+<footer>Slovenčina C1 · príprava na štátnu skúšku zo slovenského jazyka a literatúry · zdrojové kódy na GitHube<br>Obsah je študijná pomôcka — dátumy a citácie si over v skriptách a odporúčanej literatúre.</footer>
+
+<script src="data/catalog.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="audio/available.js" onerror="window.AUDIO_OK=new Set()"></script>
+<script>
+'use strict';
+function renderHub() {
+  /* stats */
+  const pcts = CATALOG.map(c => Store.pct(c.id));
+  const avg = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length);
+  const done = CATALOG.filter(c => Store.get(c.id).done).length;
+  const words = CATALOG.reduce((n, c) => n + (Store.get(c.id).known || []).length, 0);
+  const g = Store.global();
+  $('#stats').innerHTML = [[avg + ' %', 'celkový pokrok'], [done + ' / ' + CATALOG.length, 'preštudované lekcie'], [words, 'naučené slová'], [g.xp || 0, 'body (XP)'], [g.speedBest || 0, 'rekord v bleskovom kvíze']]
+    .map(s => `<div class="stat"><div class="v">${s[0]}</div><div class="l">${s[1]}</div></div>`).join('');
+
+  /* continue */
+  const last = CATALOG.map(c => [c, Store.get(c.id).seen || 0]).sort((a, b) => b[1] - a[1])[0];
+  $('#continue').innerHTML = last && last[1] ? `<div class="section" style="margin-bottom:2.5rem"><div class="section-body btn-row"><span>▶ Naposledy si študoval(a): <b>${esc(last[0].title)}</b> (${Store.pct(last[0].id)} %)</span><a class="btn primary" href="lesson.html?id=${last[0].id}">Pokračovať</a></div></div>` : '';
+
+  /* tracks */
+  let html = '';
+  Object.entries(TRACKS).forEach(([k, t]) => {
+    const items = CATALOG.filter(c => c.track === k); if (!items.length) return;
+    const tp = Math.round(items.reduce((a, c) => a + Store.pct(c.id), 0) / items.length);
+    html += `<div class="section-label">${k === 'lit' ? 'Stredoeurópske literatúry v komparatívnom pohľade' : k === 'exam' ? 'Začni tu' : 'Stredoeurópske jazyky v teórii a praxi – slovenský jazyk C1'}</div>
+      <h2 class="section-title">${esc(t.name)} <span class="chip ${t.chip}">${tp} %</span></h2><div class="lesson-grid">` +
+      items.map(c => { const p = Store.pct(c.id); return `<a class="lesson-card" href="lesson.html?id=${c.id}">
+        <div class="card-strip" style="background:${t.color}"></div>
+        <div class="card-body"><div class="card-meta"><span>${esc(c.num)}</span>${Store.get(c.id).done ? '<span>✅</span>' : ''}</div>
+        <div class="card-title">${esc(c.title)}</div><div class="card-desc">${esc(c.desc)}</div>
+        <div class="card-prog"><div style="width:${p}%"></div></div></div><div class="card-emoji">${c.emoji}</div></a>`; }).join('') + '</div>';
+  });
+  $('#tracks').innerHTML = html;
+}
+renderHub();
+
+/* lazy-load all lesson data for search + oral questions */
+let allLoaded = null;
+const ensureAll = () => allLoaded || (allLoaded = loadAllLessons());
+
+$('#search').addEventListener('input', async e => {
+  const q = fold(e.target.value.trim());
+  const out = $('#searchRes');
+  if (q.length < 2) { out.innerHTML = ''; return; }
+  await ensureAll();
+  const hits = [];
+  const hl = s => { const f = fold(s), i = f.indexOf(q); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length)); };
+  CATALOG.forEach(c => {
+    const L = COURSE.lessons[c.id]; if (!L) return;
+    (L.vocab || []).forEach(v => { if (!v[0].startsWith('#') && (fold(v[0]).includes(q) || fold(v[1]).includes(q))) hits.push(`<a href="lesson.html?id=${c.id}#s-vocab">🗂️ <b>${hl(v[0])}</b> — ${hl(v[1])} <span class="chip">${esc(c.title)}</span></a>`); });
+    (L.phrases || []).forEach(v => { if (!v[0].startsWith('#') && (fold(v[0]).includes(q) || fold(v[1] || '').includes(q))) hits.push(`<a href="lesson.html?id=${c.id}#s-phrases">💬 ${hl(v[0])} — <span class="muted">${hl(v[1] || '')}</span> <span class="chip">${esc(c.title)}</span></a>`); });
+    (L.works || []).forEach(w => { if (fold(w[0] + ' ' + w[1]).includes(q)) hits.push(`<a href="lesson.html?id=${c.id}#s-works">📚 <b>${hl(w[0])}</b>: <i>${hl(w[1])}</i> (${esc(w[2])}) <span class="chip">${esc(c.title)}</span></a>`); });
+    (L.lecture || []).forEach(s => { const t = stripTags(s.h + ' ' + s.html); const i = fold(t).indexOf(q); if (i >= 0) hits.push(`<a href="lesson.html?id=${c.id}#s-lecture">🎓 <b>${esc(stripTags(s.h))}</b> — …${hl(t.slice(Math.max(0, i - 50), i + 70))}… <span class="chip">${esc(c.title)}</span></a>`); });
+  });
+  out.innerHTML = hits.length ? hits.slice(0, 80).join('') + (hits.length > 80 ? `<p class="muted">… a ďalších ${hits.length - 80}</p>` : '') : '<p class="muted">Nič sa nenašlo.</p>';
+});
+
+$('#oralBtn').onclick = async () => {
+  await ensureAll();
+  const pool = [];
+  CATALOG.forEach(c => { const L = COURSE.lessons[c.id]; if (!L) return; (L.speaking || []).forEach(s => pool.push({ c, q: s[0], a: s[1] })); });
+  const area = $('#oralArea'); area.classList.remove('hidden');
+  const draw = (track) => {
+    const p = rnd(pool.filter(x => !track || x.c.track === track));
+    let t = 0; clearInterval(area._iv);
+    area.innerHTML = `<div class="oral-card"><div class="k">${esc(TRACKS[p.c.track].name)} · ${esc(p.c.title)}</div><div class="qq">${esc(p.q)}</div>
+      <div class="btn-row"><span class="timer" id="oT" style="color:#ffd45a">0:00</span>
+      <button class="btn" data-t="">🎲 Iná otázka</button><button class="btn" data-t="topic">🎲 Téma</button><button class="btn" data-t="lit">🎲 Literatúra</button><button class="btn" data-t="grammar">🎲 Gramatika</button>
+      <button class="btn" id="oShow">💡 Vzor</button><a class="btn" href="lesson.html?id=${p.c.id}#s-speaking">→ Lekcia</a></div>
+      <div class="model hidden" id="oModel" style="color:var(--text)">${p.a}</div></div>`;
+    area._iv = setInterval(() => { t++; const o = $('#oT'); if (o) o.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }, 1000);
+    $('#oShow').onclick = () => $('#oModel').classList.toggle('hidden');
+    $$('[data-t]', area).forEach(b => b.onclick = () => draw(b.dataset.t));
+  };
+  draw('');
+};
+
+/* offline: put every file into the service-worker cache */
+$('#offlineBtn').onclick = async () => {
+  if (!('caches' in window) || !location.protocol.startsWith('http')) { toast('Offline režim funguje len cez http(s) – napr. na GitHub Pages.', 4000); return; }
+  const files = ['./', 'index.html', 'lesson.html', 'games.html', 'exam.html', 'assets/css/style.css', 'assets/js/core.js', 'assets/js/lesson.js', 'assets/js/games.js', 'assets/js/exam.js', 'data/catalog.js', 'audio/available.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
+    .concat(CATALOG.map(c => 'data/' + c.id + '.js'))
+    .concat([...(window.AUDIO_OK || [])].map(h => 'audio/' + h + '.mp3'));
+  const cache = await caches.open('skc1-v1');
+  let n = 0; const tot = files.length;
+  for (let i = 0; i < files.length; i += 12) {
+    await Promise.all(files.slice(i, i + 12).map(f => cache.add(f).then(() => n++).catch(() => {})));
+    toast(`Sťahujem… ${Math.round(Math.min(i + 12, tot) / tot * 100)} %`, 8000);
+  }
+  toast(`✅ Uložené offline: ${n} / ${tot} súborov`, 4000);
+};
+
+$('#expBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(Store.exportAll())], { type: 'application/json' })); a.download = 'slovencina-c1-pokrok.json'; a.click(); };
+$('#impFile').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { Store.importAll(JSON.parse(t)); renderHub(); toast('Pokrok importovaný.'); }); };
+$('#resetBtn').onclick = () => { if (confirm('Naozaj vymazať celý pokrok?')) { Object.keys(Store.exportAll()).forEach(k => { if (k !== 'skc1:theme') localStorage.removeItem(k); }); renderHub(); } };
+</script>
+</body>
+</html>

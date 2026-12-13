@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herňa — Slovenčina C1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#08306b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="tb"></div>
+<section class="hero"><div class="hero-inner lesson-hero" style="text-align:center">
+  <div class="kicker">Precvičuj hrou</div>
+  <h1>🎮 Herňa</h1>
+  <p class="en">Hry naprieč celým kurzom – slovná zásoba, gramatika, pravopis, frazeológia a literatúra.</p>
+</div></section>
+<main class="main">
+  <div class="btn-row" style="margin-bottom:1rem">
+    <label class="muted" for="src"><b>Zdroj slovnej zásoby:</b></label>
+    <select id="src">
+      <option value="all">celý kurz</option>
+      <option value="topic">konverzačné témy</option>
+      <option value="grammar">gramatika</option>
+      <option value="skills">písanie a hovorenie</option>
+      <option value="lit">literatúra</option>
+    </select>
+    <span class="muted" id="poolInfo">Načítavam lekcie…</span>
+  </div>
+  <div class="tools-grid" id="menu"></div>
+  <div class="section hidden" id="stage">
+    <div class="section-head"><span class="ico" id="gIco">🎮</span><h2 id="gTitle">Hra</h2><span class="sub" id="gBest"></span><button class="btn small" id="gClose">✕ Zavrieť</button></div>
+    <div class="section-body" id="gameArea"></div>
+  </div>
+</main>
+<script src="data/catalog.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="audio/available.js" onerror="window.AUDIO_OK=new Set()"></script>
+<script src="assets/js/games.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Slovenčina C1 — štátna skúška",
+  "short_name": "Slovenčina C1",
+  "description": "Interaktívny kurz slovenčiny C1 a slovenskej literatúry na štátnu skúšku.",
+  "lang": "sk",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#08306b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
