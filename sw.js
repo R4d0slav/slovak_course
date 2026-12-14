@@ -1,5 +1,5 @@
 /* cache-first service worker; bump CACHE when files change */
-const CACHE = 'skc1-v2';
+const CACHE = 'skc1-v3';
 const CORE = ['./', 'index.html', 'lesson.html', 'games.html', 'exam.html', 'assets/css/style.css', 'assets/js/core.js', 'assets/js/lesson.js', 'assets/js/games.js', 'assets/js/exam.js', 'data/catalog.js', 'audio/available.js', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

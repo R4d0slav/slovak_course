@@ -32,6 +32,7 @@ function home() {
     ${hist.length ? `<div class="section-label">História pokusov</div><div class="tbl-wrap"><table class="tbl"><tr><th>Dátum</th><th>Súčasť</th><th>Body</th><th>%</th><th>Známka</th></tr>
       ${hist.map(h => `<tr><td>${esc(h.date)}</td><td>${esc(h.part)}</td><td>${h.ok} / ${h.n}</td><td>${Math.round(h.ok / h.n * 100)} %</td><td><b>${gradeOf(h.ok / h.n)}</b></td></tr>`).join('')}</table></div>` : ''}`;
   $$('[data-run]').forEach(a => a.onclick = () => start(a.dataset.run));
+  wrapTables($('#main'));
 }
 
 function start(which) {
@@ -50,6 +51,7 @@ function frame(k, body, submitLabel = 'Odovzdať') {
   $('#main').innerHTML = `<div class="section"><div class="section-head"><span class="ico">${p.ico}</span><h2>${p.name}</h2><span class="timer" id="exT">${fmt(state.left)}</span></div>
     <div class="section-body"><p class="muted">${p.desc}</p>${body}
     <div class="btn-row" style="margin-top:1.2rem"><button class="btn primary" id="exSubmit">${submitLabel}</button><button class="btn" id="exQuit">✕ Ukončiť</button><span class="score" id="exScore"></span></div></div></div>`;
+  wrapTables($('#main'));
   $('#exQuit').onclick = () => { if (confirm('Ukončiť skúšku bez vyhodnotenia?')) home(); };
   clearInterval(timerIv);
   timerIv = setInterval(() => {

@@ -152,6 +152,19 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
+/* every table gets a sideways-scroll wrapper (tables in lesson HTML are written without one) */
+function wrapTables(root = document) {
+  root.querySelectorAll('table').forEach(t => {
+    let w = t.parentElement;
+    if (!w.classList.contains('tbl-wrap')) { w = document.createElement('div'); w.className = 'tbl-wrap'; t.replaceWith(w); w.appendChild(t); }
+    const upd = () => { const sc = w.scrollWidth > w.clientWidth + 2; w.classList.toggle('scrolls', sc); w.classList.toggle('at-end', w.scrollLeft + w.clientWidth >= w.scrollWidth - 2);
+      const h = w.nextElementSibling && w.nextElementSibling.classList.contains('tbl-hint');
+      if (sc && !h) w.insertAdjacentHTML('afterend', '<div class="tbl-hint">↔ tabuľku posuň do strany</div>'); else if (!sc && h) w.nextElementSibling.remove(); };
+    if (!w._wired) { w._wired = true; w.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); }
+    upd();
+  });
+}
+
 /* sticky pills sit exactly under the topbar, whatever its height on this device */
 function fitBars() { const t = document.querySelector('.topbar'); if (t) document.documentElement.style.setProperty('--tbh', t.offsetHeight + 'px'); }
 window.addEventListener('resize', fitBars);

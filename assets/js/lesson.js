@@ -80,7 +80,7 @@ function render() {
     ${next ? `<a class="btn primary" href="lesson.html?id=${next.id}">${esc(next.title)} →</a>` : '<span></span>'}
   </div>`);
   if (location.hash) setTimeout(() => { const el = $(location.hash); if (el) el.scrollIntoView(); }, 50);
-  spyPills(); updateProgress(); fitBars();
+  wrapTables($('main') || document); spyPills(); updateProgress(); fitBars();
 }
 
 function subFor(k) {
